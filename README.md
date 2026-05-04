@@ -6,7 +6,7 @@ Extending [AutoMetrics](https://github.com/SALT-NLP/autometrics) (Ryan et al., I
 
 AutoMetrics composes evaluation metrics via PLS regression to approximate a single human judgment signal. But real evaluation is multi-dimensional: helpfulness, correctness, coherence, complexity, and verbosity can conflict with each other. AutoMetrics treats each dimension independently and never examines the interaction structure between them.
 
-We ask: **do evaluation dimensions cooperate or conflict, and does it matter for metric composition?**
+I ask: **do evaluation dimensions cooperate or conflict, and does it matter for metric composition?**
 
 ## Key Findings
 
@@ -24,7 +24,7 @@ Under weight perturbation, coherence (backed by only 2 unique metrics) shows **4
 
 ### 4. Context-conditioned composition selectively improves conflict-heavy dimensions
 
-We propose **Context-Conditioned Metric Composition (CMC)**, which clusters responses by type and fits specialized PLS experts per cluster. CMC improves mean Kendall tau by **+4.7%** over AutoMetrics, with the largest gains on conflict-heavy dimensions (helpfulness +30%, correctness +37%, complexity +4.8% with p=0.023). Ablation confirms both clustering and regression are needed.
+I propose **Context-Conditioned Metric Composition (CMC)**, which clusters responses by type and fits specialized PLS experts per cluster. CMC improves mean Kendall tau by **+4.7%** over AutoMetrics, with the largest gains on conflict-heavy dimensions (helpfulness +30%, correctness +37%, complexity +4.8% with p=0.023). Ablation confirms both clustering and regression are needed.
 
 ## Results
 
@@ -61,7 +61,7 @@ CMC selectively improves dimensions affected by cross-objective conflict, matchi
 
 ## Connection to Multi-Objective Learning
 
-This project applies the same analytical framework from multi-objective antibody optimization ([MOLM](https://github.com/DigantaX/molm-pipeline), Das et al., in preparation for *Bioinformatics* OUP) to LLM evaluation:
+This project applies the same analytical framework from my multi-objective antibody optimization work ([MOLM](https://github.com/DigantaX/molm-pipeline), Das et al., in preparation for *Bioinformatics* OUP) to LLM evaluation:
 
 | Concept | MOLM (Antibody Engineering) | This Project (LLM Evaluation) |
 |---|---|---|
@@ -79,9 +79,9 @@ conda create -n mo-autometrics python=3.10 -y
 conda activate mo-autometrics
 pip install numpy pandas scikit-learn matplotlib textblob scipy datasets
 python -m textblob.download_corpora
-python run_all.py           # PLS1 vs PLS2 + gradient analysis
+python run_all.py                # PLS1 vs PLS2 + gradient analysis
 python instability_analysis.py   # perturbation robustness
-python cmc_v2.py            # context-conditioned composition
+python cmc_v2.py                 # context-conditioned composition
 ```
 
 No API keys required. Runs entirely on local compute with offline text metrics.
@@ -97,7 +97,6 @@ No API keys required. Runs entirely on local compute with offline text metrics.
 | `pls_multi.py` | PLS2 multi-target regression (joint extension) |
 | `pareto.py` | Pareto front computation utilities |
 | `gradient_alignment.py` | Cosine similarity between dimension weight vectors |
-| `plot_results.py` | Figure generation for PLS1 vs PLS2 analysis |
 | `instability_analysis.py` | Perturbation robustness analysis |
 | `cmc_v2.py` | Context-Conditioned Metric Composition with ablation and statistical tests |
 
