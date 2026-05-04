@@ -1,0 +1,14 @@
+__pycache__/
+results/
+*.pyc
+plot_results.py
+fix_*.py
+pareto_fix*.py
+conditional_composition.py
+fig1_*.png
+fig3_*.png
+fig4_*.png
+fig5_*.png
+fig8_*.png
+fig9_three_way_comparison.png
+Figure_1.png
